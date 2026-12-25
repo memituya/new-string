@@ -9,21 +9,26 @@ typedef struct {
 } shdr;
 
 char *newstring(const char* t) {
-    size_t len = sizeof(t);
-    size_t head_len = sizeof(t);
+    size_t len = strlen(t);
+    size_t head_len = sizeof(shdr);
     void *buf = malloc(head_len + len + 1);
-    if (buf == NULL)
+    if (buf == NULL) {
+        perror("Could not alllocate memory for String");
         exit(1);
+    }
+    shdr *hdr = buf;
+    hdr->len = len;
+    hdr->free = 0;
+    strcpy(hdr->s, t);
 
-    strcpy((buf+head_len), t);
-
-    return (char*) (buf + head_len);
+    hdr->s[len] = '\0';
+    return hdr->s;
 }
 
 int main() {
-    char* s = newstring("hello string");
+    char* s = newstring("This is a string created with the newstring method and it works.");
 
-    printf("%c", s);
+    printf("%s\n", s);
     
     return 0;
 }
